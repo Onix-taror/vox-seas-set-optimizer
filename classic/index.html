@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vox Seas Classic — — Optimiseur de Build Épée &amp; Accessoires</title>
+  <title>Vox Seas Classic | Accessory Optimizer</title>
+  <meta name="description" content="Optimiseur communautaire de builds et accessoires pour Roblox Vox Seas. Comparez les équipements, statistiques et bonus de sets." />
+  <meta name="theme-color" content="#181b1e" />
   <style>
     /* ==========================================================================
        VARIABLES & THÈME SOMBRE (Palette Ardoise / Or / Cyan)
@@ -875,9 +877,25 @@
       --shadow: none;
     }
     body { background:var(--bg-app); font-family:Arial, Helvetica, sans-serif; line-height:1.45; }
+    .panel, .build-card, .table-wrap { min-width:0; }
+    .table-wrap { overscroll-behavior-x:contain; }
+    button, input, select { max-width:100%; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }
     header { background:var(--bg-panel); background-image:none; padding:.75rem 1.25rem; }
     .brand-icon { background:#30383a; box-shadow:none; border:1px solid var(--border-light); border-radius:5px; }
-    .brand h1 { font-size:1.12rem; letter-spacing:0; font-weight:650; }
+    .brand h1 { font-size:1.18rem; letter-spacing:0; font-weight:700; }
+    .brand { max-width:calc(100% - 58px); }
+    .header-actions { z-index:2; }
+    .tabs-inner { scrollbar-width:thin; }
+    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:2px; }
+    .compare-toolbar { display:flex; align-items:center; justify-content:flex-end; gap:.75rem; padding:.65rem .85rem; margin:-.2rem 0 1rem; border:1px solid var(--border); border-radius:6px; background:var(--bg-panel); color:var(--text-muted); font-size:.84rem; }
+    .btn.is-selected { border-color:var(--accent-green); color:var(--accent-green); background:var(--accent-green-soft); }
+    .build-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
+    .compare-table td:first-child { color:var(--text-muted); font-weight:600; }
+    .compare-table td, .compare-table th { vertical-align:top; }
+    .compare-table .better { color:var(--accent-green); font-weight:700; }
+    .build-card { scroll-margin-top:100px; }
+    @media (max-width:700px) { .header-inner { min-height:46px; align-items:center; } .brand { width:100%; justify-content:center; gap:.45rem; } .brand h1 { font-size:1rem; padding:0 2.8rem; } .brand-icon { width:32px; height:32px; font-size:1.05rem; flex:0 0 auto; } .header-actions { right:0; } .header-actions .btn { min-width:38px; } .compare-toolbar { align-items:stretch; flex-direction:column; } .compare-toolbar .btn { width:100%; } .build-actions { width:100%; } }
     .tabs-bar { background:#15181a; }
     .tab-btn { font-size:.86rem; padding:.72rem .9rem; }
     .tab-btn.active { color:#c6d1bf; border-bottom-color:#9eaf96; }
@@ -958,14 +976,7 @@
        ======================================================================== -->
   <main>
     <!-- Zone de glisser-déposer (toujours accessible si aucun fichier, ou repliable) -->
-    <section id="dropzone-area" class="dropzone">
-      <h2>Glissez-déposez votre fichier <code>accessoires_v4.json</code> ici</h2>
-      <p>
-        Traitement 100 % local dans votre navigateur : aucune requête réseau, aucun stockage persistant.
-        Sélectionnez votre fichier JSON ou cliquez sur le bouton ci-dessous.
-      </p>
-      <button type="button" class="btn btn-primary" id="btn-dropzone-pick">📂 Sélectionner le fichier JSON</button>
-    </section>
+    <section id="dropzone-area" class="dropzone hidden" aria-hidden="true"></section>
 
     <!-- Panneau d'alerte : Emplacements inconnus à corriger -->
     <section id="unknown-slots-panel" class="alert-panel hidden">
@@ -1061,10 +1072,12 @@
           <div class="builds-header">
             <div>
               <h2 style="font-size: 1.2rem; font-weight: 700;">🏆 Top 5 des meilleurs ensembles</h2>
-              <p style="font-size: 0.85rem; color: var(--text-muted);" id="optimizer-summary">
-                Importez le fichier JSON pour lancer la recherche en faisceau (Beam Search + amélioration locale).
-              </p>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" id="optimizer-summary">Calcul des meilleurs builds à partir de la base d'accessoires intégrée.</p>
             </div>
+          </div>
+          <div id="compare-toolbar" class="compare-toolbar hidden">
+            <span id="compare-count">0 / 2 builds sélectionnés</span>
+            <button type="button" class="btn btn-sm btn-primary" id="btn-compare-selected" disabled>Comparer les builds</button>
           </div>
 
           <div id="builds-container" class="builds-list"></div>
@@ -1311,8 +1324,30 @@
       ignoreNoPrice: false,
       excludeWarnings: false,
       onlyOwned: false,
-      topBuilds: []          // Résultats des 5 meilleurs builds calculés
+      topBuilds: [],         // Résultats des 5 meilleurs builds calculés
+      compareBuildIndices: []
     };
+
+    const USER_SETTINGS_KEY = 'voxClassicUserSettingsV1';
+    let savedUserSettings = {};
+    try { savedUserSettings = JSON.parse(localStorage.getItem(USER_SETTINGS_KEY) || '{}') || {}; } catch (e) { savedUserSettings = {}; }
+    if (savedUserSettings.weights && typeof savedUserSettings.weights === 'object') state.weights = { ...state.weights, ...savedUserSettings.weights };
+    if (savedUserSettings.levelFilter) state.levelFilter = String(savedUserSettings.levelFilter);
+    if (Number.isFinite(Number(savedUserSettings.rollQuality))) state.rollQuality = Math.min(100, Math.max(80, Number(savedUserSettings.rollQuality)));
+    state.excludeWarnings = !!savedUserSettings.excludeWarnings;
+    state.onlyOwned = !!savedUserSettings.onlyOwned;
+    function itemStorageKey(item) { return JSON.stringify([item?.name || '', item?.name_en || '', item?.level ?? '', item?.slot || '']); }
+    function saveUserSettings() {
+      try { localStorage.setItem(USER_SETTINGS_KEY, JSON.stringify({ weights:state.weights, levelFilter:state.levelFilter, rollQuality:state.rollQuality, excludeWarnings:state.excludeWarnings, onlyOwned:state.onlyOwned, ownedKeys:state.rawItems.filter(item => state.ownedIds.has(item._uid)).map(itemStorageKey), setAliases:state.setAliases })); }
+      catch (e) { /* stockage local indisponible ou quota atteint */ }
+    }
+    function restoreOwnedItemsAndAliases() {
+      if (savedUserSettings.setAliases && typeof savedUserSettings.setAliases === 'object') state.setAliases = { ...state.setAliases, ...savedUserSettings.setAliases };
+      const owned = new Set(Array.isArray(savedUserSettings.ownedKeys) ? savedUserSettings.ownedKeys : []);
+      state.ownedIds = new Set(state.rawItems.filter(item => owned.has(itemStorageKey(item))).map(item => item._uid));
+      document.getElementById('badge-owned').textContent = state.ownedIds.size;
+      document.getElementById('owned-inline-count').textContent = state.ownedIds.size;
+    }
 
     /* ==========================================================================
        3. UTILITAIRES DE NORMALISATION & CALCUL
@@ -1670,7 +1705,16 @@
 
       state.ownedIds.clear();
       buildDefaultSetAliases();
+      restoreOwnedItemsAndAliases();
       populateLevelDropdowns();
+      const savedLevel = [...document.getElementById('filter-level').options].some(o => o.value === state.levelFilter) ? state.levelFilter : '500';
+      state.levelFilter = savedLevel;
+      document.getElementById('filter-level').value = savedLevel;
+      document.getElementById('roll-quality').value = state.rollQuality;
+      document.getElementById('roll-quality-label').textContent = state.rollQuality + ' %';
+      document.getElementById('chk-exclude-warnings').checked = state.excludeWarnings;
+      document.getElementById('chk-only-owned').checked = state.onlyOwned;
+      saveUserSettings();
 
       document.getElementById('dropzone-area').classList.add('hidden');
       refreshAllViews();
@@ -2152,6 +2196,7 @@
 
       if (state.rawItems.length === 0) {
         container.innerHTML = '';
+        updateCompareToolbar();
         return;
       }
 
@@ -2293,9 +2338,11 @@
                     <span class="metric-val price calc-total">—</span>
                     <span class="calc-missing"></span>
                   </div>
-                  <button type="button" class="btn btn-cyan btn-sm btn-why" data-build-idx="${idx}">
-                    ❓ Pourquoi ?
-                  </button>
+                  <div class="build-actions">
+                    <button type="button" class="btn btn-sm btn-copy-build" data-build-idx="${idx}" title="Copier ce build">Copier</button>
+                    <button type="button" class="btn btn-sm btn-compare-build ${state.compareBuildIndices.includes(idx) ? 'is-selected' : ''}" data-build-idx="${idx}" aria-pressed="${state.compareBuildIndices.includes(idx)}">${state.compareBuildIndices.includes(idx) ? '✓ Sélectionné' : 'Comparer'}</button>
+                    <button type="button" class="btn btn-cyan btn-sm btn-why" data-build-idx="${idx}">❓ Pourquoi ?</button>
+                  </div>
                 </div>
               </div>
 
@@ -2318,6 +2365,39 @@
         })
         .join('');
       updateCalcTotals();
+      updateCompareToolbar();
+    }
+
+    function updateCompareToolbar() {
+      const bar = document.getElementById('compare-toolbar');
+      const count = document.getElementById('compare-count');
+      const button = document.getElementById('btn-compare-selected');
+      if (!bar || !count || !button) return;
+      count.textContent = state.compareBuildIndices.length + ' / 2 builds sélectionnés';
+      bar.classList.toggle('hidden', state.topBuilds.length < 2);
+      button.disabled = state.compareBuildIndices.length !== 2;
+    }
+
+    async function copyBuildToClipboard(index) {
+      const build = state.topBuilds[index];
+      if (!build) return;
+      const lines = ['Vox Seas — Build #' + (index + 1), 'Score pondéré : ' + fmtNum(build.score, 2) + ' pts', 'Coût estimé : ' + fmtPrice(build.totalPrice), '', ...BUILD_SLOTS.map((slot, i) => slot.label + ' : ' + (build.items[i] ? displayItemName(build.items[i]) + ' (Niv. ' + (build.items[i].level ?? '?') + ')' : 'Aucun')), '', 'Statistiques :', ...Object.entries(build.totalStats).map(([name, value]) => name + ' : +' + fmtNum(value))];
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(lines.join('\\n'));
+        else { const field=document.createElement('textarea'); field.value=lines.join('\\n'); field.style.position='fixed'; field.style.opacity='0'; document.body.appendChild(field); field.select(); const ok=document.execCommand('copy'); field.remove(); if(!ok) throw new Error('copy failed'); }
+        showToast('Build copié dans le presse-papiers');
+      } catch (e) { showToast('Impossible de copier automatiquement ce build'); }
+    }
+
+    function openBuildComparison() {
+      if (state.compareBuildIndices.length !== 2) return;
+      const [ai, bi] = state.compareBuildIndices, a = state.topBuilds[ai], b = state.topBuilds[bi];
+      if (!a || !b) return;
+      const slotRows = BUILD_SLOTS.map((slot, i) => '<tr><td>' + escapeHtml(slot.label) + '</td><td>' + escapeHtml(a.items[i] ? displayItemName(a.items[i]) : 'Aucun') + '</td><td>' + escapeHtml(b.items[i] ? displayItemName(b.items[i]) : 'Aucun') + '</td></tr>').join('');
+      const statRows = ALL_STATS.map(stat => { const av=Number(a.totalStats[stat]||0), bv=Number(b.totalStats[stat]||0); return '<tr><td>' + escapeHtml(stat) + '</td><td class="' + (av>bv?'better':'') + '">+' + fmtNum(av) + '</td><td class="' + (bv>av?'better':'') + '">+' + fmtNum(bv) + '</td></tr>'; }).join('');
+      document.getElementById('why-modal-title').textContent = 'Comparaison de deux builds';
+      document.getElementById('why-modal-content').innerHTML = '<div class="table-wrap"><table class="compare-table"><thead><tr><th>Élément</th><th>Build #' + (ai+1) + '</th><th>Build #' + (bi+1) + '</th></tr></thead><tbody><tr><td>Score pondéré</td><td>' + fmtNum(a.score,2) + ' pts</td><td>' + fmtNum(b.score,2) + ' pts</td></tr><tr><td>Objets équipés</td><td>' + a.equippedCount + '/' + BUILD_SLOTS.length + '</td><td>' + b.equippedCount + '/' + BUILD_SLOTS.length + '</td></tr>' + slotRows + statRows + '</tbody></table></div>';
+      document.getElementById('why-modal').classList.remove('hidden');
     }
 
     /**
@@ -2904,12 +2984,12 @@
 
       // 4. Contrôles de l'optimiseur
       document.getElementById('filter-level').addEventListener('change', (e) => {
-        state.levelFilter = e.target.value;
+        state.levelFilter = e.target.value; state.compareBuildIndices=[];
         runOptimization();
       });
 
       document.getElementById('roll-quality').addEventListener('input', (e) => {
-        state.rollQuality = Number(e.target.value);
+        state.rollQuality = Number(e.target.value); state.compareBuildIndices=[];
         document.getElementById('roll-quality-label').textContent = `${state.rollQuality} %`;
         renderCatalog();
         runOptimization();
@@ -2945,12 +3025,12 @@
       });
 
       document.getElementById('chk-exclude-warnings').addEventListener('change', (e) => {
-        state.excludeWarnings = e.target.checked;
+        state.excludeWarnings = e.target.checked; state.compareBuildIndices=[];
         runOptimization();
       });
 
       document.getElementById('chk-only-owned').addEventListener('change', (e) => {
-        state.onlyOwned = e.target.checked;
+        state.onlyOwned = e.target.checked; state.compareBuildIndices=[];
         runOptimization();
       });
 
@@ -2973,7 +3053,7 @@
         const stat = e.target.dataset.stat;
         if (!stat) return;
         const val = Math.max(0, Number(e.target.value) || 0);
-        state.weights[stat] = val;
+        state.weights[stat] = val; state.compareBuildIndices=[];
 
         const row = document.getElementById('wrow-' + stat);
         row.querySelector('.weight-slider').value = Math.min(20, val);
@@ -2984,11 +3064,18 @@
 
       // 5. Délégation d'événements pour "Pourquoi ?" et Tooltip warnings
       document.getElementById('builds-container').addEventListener('click', (e) => {
-        const whyBtn = e.target.closest('.btn-why');
-        if (whyBtn) {
-          openWhyModal(Number(whyBtn.dataset.buildIdx));
+        const whyBtn=e.target.closest('.btn-why'), copyBtn=e.target.closest('.btn-copy-build'), compareBtn=e.target.closest('.btn-compare-build');
+        if (whyBtn) openWhyModal(Number(whyBtn.dataset.buildIdx));
+        if (copyBtn) copyBuildToClipboard(Number(copyBtn.dataset.buildIdx));
+        if (compareBtn) {
+          const index=Number(compareBtn.dataset.buildIdx);
+          if (state.compareBuildIndices.includes(index)) state.compareBuildIndices=state.compareBuildIndices.filter(x=>x!==index);
+          else if (state.compareBuildIndices.length<2) state.compareBuildIndices.push(index);
+          else showToast('Sélectionne au maximum deux builds');
+          renderTopBuilds();
         }
       });
+      document.getElementById('btn-compare-selected').addEventListener('click', openBuildComparison);
 
       document.getElementById('btn-close-why').addEventListener('click', () => {
         document.getElementById('why-modal').classList.add('hidden');
@@ -3020,6 +3107,9 @@
         }
       });
 
+      document.addEventListener('input', (e) => { if (e.target.matches('#weights-container input, #roll-quality')) saveUserSettings(); });
+      document.addEventListener('change', (e) => { if (e.target.matches('#filter-level, #chk-exclude-warnings, #chk-only-owned')) saveUserSettings(); });
+
       // 6. Correction des emplacements inconnus
       document.getElementById('unknown-slots-tbody').addEventListener('change', (e) => {
         if (e.target.classList.contains('fix-slot-select')) {
@@ -3045,6 +3135,7 @@
           const uid = Number(e.target.dataset.uid);
           if (e.target.checked) state.ownedIds.add(uid);
           else state.ownedIds.delete(uid);
+          saveUserSettings();
 
           document.getElementById('badge-owned').textContent = state.ownedIds.size;
           document.getElementById('owned-inline-count').textContent = state.ownedIds.size;
@@ -3058,13 +3149,14 @@
           chk.checked = true;
           state.ownedIds.add(Number(chk.dataset.uid));
         });
+        saveUserSettings();
         renderCatalog();
         if (state.onlyOwned) runOptimization();
         else renderTopBuilds();
       });
 
       document.getElementById('btn-uncheck-all').addEventListener('click', () => {
-        state.ownedIds.clear();
+        state.ownedIds.clear(); saveUserSettings();
         renderCatalog();
         if (state.onlyOwned) runOptimization();
         else renderTopBuilds();
@@ -3072,7 +3164,7 @@
 
       // 8. Sets & Alias
       document.getElementById('btn-reset-aliases').addEventListener('click', () => {
-        buildDefaultSetAliases();
+        buildDefaultSetAliases(); saveUserSettings();
         refreshAllViews();
         showToast('Table d\'alias réinitialisée');
       });
@@ -3084,7 +3176,7 @@
           showToast('Veuillez saisir le nom brut et la clé canonique.');
           return;
         }
-        state.setAliases[raw] = canon;
+        state.setAliases[raw] = canon; saveUserSettings();
         document.getElementById('new-alias-raw').value = '';
         document.getElementById('new-alias-canonical').value = '';
         refreshAllViews();
@@ -3094,7 +3186,7 @@
       document.getElementById('alias-tbody').addEventListener('change', (e) => {
         if (e.target.classList.contains('alias-edit-input')) {
           const raw = e.target.dataset.raw;
-          state.setAliases[raw] = e.target.value.trim();
+          state.setAliases[raw] = e.target.value.trim(); saveUserSettings();
           refreshAllViews();
         }
       });
@@ -3102,7 +3194,7 @@
       document.getElementById('alias-tbody').addEventListener('click', (e) => {
         if (e.target.classList.contains('btn-del-alias')) {
           const raw = e.target.dataset.raw;
-          delete state.setAliases[raw];
+          delete state.setAliases[raw]; saveUserSettings();
           refreshAllViews();
         }
       });
