@@ -933,7 +933,7 @@
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">⚔️</div>
         <div>
-          <h1>Vox Seas — Accessory Optimizer</h1>
+          <h1>Vox Seas — Optimiseur d’accessoires</h1>
           
         </div>
       </div>
@@ -2042,6 +2042,7 @@
      * 3. Extraction des 5 meilleurs builds distincts
      */
     function runOptimization() {
+      state.compareBuildIndices = [];
       if (state.rawItems.length === 0) {
         state.topBuilds = [];
         renderTopBuilds();
@@ -2827,6 +2828,7 @@
 
     function applyPreset(presetObj, label) {
       state.weights = { ...presetObj };
+      saveUserSettings();
       renderWeightControls();
       runOptimization();
       showToast(`Préréglage « ${label} » appliqué`);
