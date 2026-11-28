@@ -69,11 +69,22 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 1rem;
+      position: relative;
+      min-height: 48px;
+    }
+
+    .header-actions {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
     }
 
     .brand {
+      justify-content: center;
+      text-align: center;
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -98,10 +109,6 @@
       color: var(--text-main);
     }
 
-    .brand p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
 
     .header-actions {
       display: flex;
@@ -909,12 +916,11 @@
         <div class="brand-icon" aria-hidden="true">⚔️</div>
         <div>
           <h1>Vox Seas — Accessory Optimizer</h1>
-          <p id="header-status">Aucun fichier JSON chargé — Importez <code>accessoires_v4.json</code> pour commencer</p>
+          
         </div>
       </div>
 
       <div class="header-actions">
-        <label for="language-select" style="font-size:0.82rem; color:var(--text-muted);">Langue</label>
         <select id="language-select" aria-label="Langue d'affichage" title="Choisir la langue" style="display:none;">
           <option value="fr">Français</option>
           <option value="en">English</option>
@@ -923,8 +929,6 @@
           <span id="language-flag-icon" aria-hidden="true"></span>
         </button>
         <input type="file" id="file-input" accept=".json,application/json" class="hidden" />
-        <button type="button" class="btn btn-primary" id="btn-load-file">📂 Charger le fichier</button>
-        <button type="button" class="btn" id="btn-export-json" disabled>💾 Exporter le JSON corrigé</button>
       </div>
     </div>
   </header>
@@ -1175,7 +1179,6 @@
               <input type="checkbox" id="chk-show-all-anomalies" checked />
               <span>Inclure les objets avec <code>warnings</code> (même si min/max = 80 %)</span>
             </label>
-            <button type="button" class="btn btn-primary" id="btn-export-json-2">💾 Exporter le JSON corrigé</button>
           </div>
         </div>
 
@@ -1670,10 +1673,6 @@
       populateLevelDropdowns();
 
       document.getElementById('dropzone-area').classList.add('hidden');
-      document.getElementById('btn-export-json').disabled = false;
-      document.getElementById('header-status').textContent =
-        `Fichier chargé : ${filename} (${state.rawItems.length} accessoires en mémoire)`;
-
       refreshAllViews();
       showToast(`✅ ${state.rawItems.length} objets chargés depuis ${filename}`);
     }
@@ -2794,8 +2793,6 @@
      */
     function autoLoadData() {
       const fail = (why) => {
-        document.getElementById('header-status').textContent =
-          `Chargement automatique impossible (${why}). Importez accessoires_v4.json avec le bouton.`;
       };
       // Copie des données intégrée à la page : sert en local (double-clic) ou si le fichier est introuvable.
       const loadEmbedded = (why) => {
@@ -2865,7 +2862,6 @@
 
       // 1. Chargement de fichier (boutons + drag & drop)
       const fileInput = document.getElementById('file-input');
-      document.getElementById('btn-load-file').addEventListener('click', () => fileInput.click());
       document.getElementById('btn-dropzone-pick').addEventListener('click', () => fileInput.click());
       fileInput.addEventListener('change', (e) => {
         if (e.target.files && e.target.files[0]) {
@@ -2895,8 +2891,6 @@
       });
 
       // 2. Boutons d'export JSON
-      document.getElementById('btn-export-json').addEventListener('click', exportCorrectedJson);
-      document.getElementById('btn-export-json-2').addEventListener('click', exportCorrectedJson);
 
       // 3. Navigation par onglets
       document.querySelectorAll('.tab-btn').forEach((btn) => {
