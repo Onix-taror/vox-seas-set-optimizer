@@ -1127,10 +1127,16 @@
           </div>
 
           <div class="preset-bar">
-            <button type="button" class="btn btn-cyan btn-sm" id="preset-sword">⚔️ Préréglage Épée</button>
-            <button type="button" class="btn btn-sm" id="preset-fruit">🍎 VoxFruit</button>
+            <button type="button" class="btn btn-cyan btn-sm" id="preset-sword">⚔️ Épée</button>
+            <button type="button" class="btn btn-sm" id="preset-fruit">🍎 Vox Fruit</button>
+            <button type="button" class="btn btn-sm" id="preset-gun">🔫 Pistolet</button>
+            <button type="button" class="btn btn-sm" id="preset-crit">💥 Critique</button>
+            <button type="button" class="btn btn-sm" id="preset-tank">🛡️ Tank</button>
+            <button type="button" class="btn btn-sm" id="preset-mobility">💨 Mobilité</button>
+            <button type="button" class="btn btn-sm" id="preset-hybrid">⚔️ Hybride</button>
             <button type="button" class="btn btn-sm" id="preset-zero">Tout à 0</button>
           </div>
+          <p class="muted" style="font-size:.76rem;margin:.35rem 0 .7rem;">Pas de statistique « Luck » dans les données actuelles : le préréglage Chance/Loot attendra que cette statistique soit confirmée dans le jeu.</p>
 
           <div class="weights-list" id="weights-container"></div>
         </aside>
@@ -1377,6 +1383,13 @@
       MoveSpeed: 0,
       Tenacity: 0
     };
+
+    // Préréglages supplémentaires basés uniquement sur les statistiques présentes dans le JSON.
+    const PRESET_GUN = { Gun: 10, CritChance: 5, CritDamage: 3, Health: 2, Stamina: 2 };
+    const PRESET_CRIT = { CritChance: 10, CritDamage: 10, Sword: 5, VoxFruit: 5, Health: 2, Stamina: 2 };
+    const PRESET_TANK = { Health: 10, Endurance: 8, Tenacity: 7, Stamina: 5 };
+    const PRESET_MOBILITY = { MoveSpeed: 10, Range: 7, Stamina: 6, Health: 2 };
+    const PRESET_HYBRID = { Sword: 7, VoxFruit: 7, CritChance: 5, Health: 3, Stamina: 3, Strength: 2 };
 
     /* ==========================================================================
        2. ÉTAT GLOBAL EN MÉMOIRE VIVE (AUCUN STORAGE)
@@ -3090,7 +3103,12 @@
 
       // Préréglages de poids
       document.getElementById('preset-sword').addEventListener('click', () => applyPreset(PRESET_SWORD, 'Épée'));
-      document.getElementById('preset-fruit').addEventListener('click', () => applyPreset(PRESET_FRUIT, 'VoxFruit'));
+      document.getElementById('preset-fruit').addEventListener('click', () => applyPreset(PRESET_FRUIT, 'Vox Fruit'));
+      document.getElementById('preset-gun').addEventListener('click', () => applyPreset(PRESET_GUN, 'Pistolet'));
+      document.getElementById('preset-crit').addEventListener('click', () => applyPreset(PRESET_CRIT, 'Critique'));
+      document.getElementById('preset-tank').addEventListener('click', () => applyPreset(PRESET_TANK, 'Tank'));
+      document.getElementById('preset-mobility').addEventListener('click', () => applyPreset(PRESET_MOBILITY, 'Mobilité'));
+      document.getElementById('preset-hybrid').addEventListener('click', () => applyPreset(PRESET_HYBRID, 'Hybride'));
       document.getElementById('preset-zero').addEventListener('click', () => {
         const z = {};
         ALL_STATS.forEach((s) => (z[s] = 0));
