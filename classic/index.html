@@ -933,7 +933,7 @@
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">⚔️</div>
         <div>
-          <h1>Vox Seas — Optimiseur d’accessoires</h1>
+          <div><h1>Vox Seas — Optimiseur d’accessoires</h1><p id="header-subtitle" style="font-size:.76rem;color:var(--text-muted);margin-top:.1rem;">Outil communautaire non officiel · Roblox Vox Seas</p></div>
           
         </div>
       </div>
@@ -946,7 +946,6 @@
         <button type="button" id="language-flag" class="btn" aria-label="Changer de langue" title="Changer de langue" style="padding:.35rem .5rem; min-width:44px; display:inline-flex; align-items:center; justify-content:center;">
           <span id="language-flag-icon" aria-hidden="true"></span>
         </button>
-        <input type="file" id="file-input" accept=".json,application/json" class="hidden" />
       </div>
     </div>
   </header>
@@ -1336,7 +1335,7 @@
     if (Number.isFinite(Number(savedUserSettings.rollQuality))) state.rollQuality = Math.min(100, Math.max(80, Number(savedUserSettings.rollQuality)));
     state.excludeWarnings = !!savedUserSettings.excludeWarnings;
     state.onlyOwned = !!savedUserSettings.onlyOwned;
-    function itemStorageKey(item) { return JSON.stringify([item?.name || '', item?.name_en || '', item?.level ?? '', item?.slot || '']); }
+    function itemStorageKey(item) { return JSON.stringify([item?.name || '', item?.name_en || '', item?.level ?? '', item?.slot || '', item?.source || '', item?.stats || {}]); }
     function saveUserSettings() {
       try { localStorage.setItem(USER_SETTINGS_KEY, JSON.stringify({ weights:state.weights, levelFilter:state.levelFilter, rollQuality:state.rollQuality, excludeWarnings:state.excludeWarnings, onlyOwned:state.onlyOwned, ownedKeys:state.rawItems.filter(item => state.ownedIds.has(item._uid)).map(itemStorageKey), setAliases:state.setAliases })); }
       catch (e) { /* stockage local indisponible ou quota atteint */ }
@@ -1716,7 +1715,8 @@
       document.getElementById('chk-only-owned').checked = state.onlyOwned;
       saveUserSettings();
 
-      document.getElementById('dropzone-area').classList.add('hidden');
+      const subtitle = document.getElementById('header-subtitle');
+      if (subtitle) subtitle.textContent = 'Outil communautaire non officiel · ' + state.rawItems.length + ' accessoires';
       refreshAllViews();
       showToast(`✅ ${state.rawItems.length} objets chargés depuis ${filename}`);
     }
@@ -2217,6 +2217,7 @@
             </p>
           </div>
         `;
+        updateCompareToolbar();
         return;
       }
 
@@ -2941,38 +2942,6 @@
       if (itemNameLanguage === 'en') applyUiLanguage();
 
       autoLoadData();
-
-      // 1. Chargement de fichier (boutons + drag & drop)
-      const fileInput = document.getElementById('file-input');
-      document.getElementById('btn-dropzone-pick').addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleFileObject(e.target.files[0]);
-          fileInput.value = '';
-        }
-      });
-
-      const dropzone = document.getElementById('dropzone-area');
-      ['dragenter', 'dragover'].forEach((evt) => {
-        window.addEventListener(evt, (e) => {
-          e.preventDefault();
-          dropzone.classList.remove('hidden');
-          dropzone.classList.add('dragover');
-        });
-      });
-      ['dragleave', 'drop'].forEach((evt) => {
-        window.addEventListener(evt, (e) => {
-          e.preventDefault();
-          dropzone.classList.remove('dragover');
-        });
-      });
-      window.addEventListener('drop', (e) => {
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleFileObject(e.dataTransfer.files[0]);
-        }
-      });
-
-      // 2. Boutons d'export JSON
 
       // 3. Navigation par onglets
       document.querySelectorAll('.tab-btn').forEach((btn) => {
