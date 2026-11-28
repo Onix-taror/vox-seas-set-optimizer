@@ -1422,6 +1422,147 @@
       return itemNameLanguage === 'en' ? (item.name_en || item.name || '') : (item.name || item.name_en || '');
     }
 
+    // Traduction de l'interface : les données du jeu restent intactes.
+    const UI_EN = {
+      'Vox Seas — Optimiseur d\'Accessoires (Build Épée)': 'Vox Seas — Accessory Optimizer (Sword Build)',
+      'Aucun fichier JSON chargé — Importez': 'No JSON file loaded — Import',
+      'pour commencer': 'to get started',
+      'Langue': 'Language',
+      '📂 Charger le fichier': '📂 Load file',
+      '💾 Exporter le JSON corrigé': '💾 Export corrected JSON',
+      '⚡ Optimiseur & Top 5 Builds': '⚡ Optimizer & Top 5 Builds',
+      '🎒 Catalogue & Mes Objets': '🎒 Catalog & My Items',
+      '🧩 Sets & Table d\'Alias': '🧩 Sets & Alias Table',
+      '🔍 Données à vérifier': '🔍 Data to Review',
+      'Glissez-déposez votre fichier': 'Drag and drop your file',
+      'ici': 'here',
+      'Traitement 100 % local dans votre navigateur : aucune requête réseau, aucun stockage persistant.': '100% local processing in your browser: no network requests and no persistent storage.',
+      'Sélectionnez votre fichier JSON ou cliquez sur le bouton ci-dessous.': 'Select your JSON file or click the button below.',
+      '📂 Sélectionner le fichier JSON': '📂 Select JSON file',
+      '⚠ Emplacements à corriger (': '⚠ Slots to fix (',
+      'objet(s) avec slot inconnu)': 'item(s) with unknown slot)',
+      'Nom de l\'objet': 'Item name',
+      'Niveau': 'Level',
+      'Valeur brute': 'Raw value',
+      'Assigner l\'emplacement': 'Assign slot',
+      '⚙️ Réglages & Pondération': '⚙️ Settings & Weights',
+      'Recalculer': 'Recalculate',
+      'Filtre de niveau': 'Level filter',
+      'Niveau 500 uniquement (défaut)': 'Level 500 only (default)',
+      'Tous les niveaux': 'All levels',
+      'Qualité du tirage (Roll)': 'Roll quality',
+      'Formule : min + (max − min) × (q − 80) / 20': 'Formula: min + (max − min) × (q − 80) / 20',
+      '🧮 Calculette de prix': '🧮 Price calculator',
+      'Les prix ne sont plus dans les données (ils changent trop). Sous chaque objet d\'un build, tape le prix vu au marché (« 250k » et « 1,5m » sont acceptés) : le coût total du build se calcule tout seul. Les prix saisis sont gardés dans ton navigateur.': 'Prices are no longer included in the data because they change too often. Enter the market price below each item in a build (e.g. “250k” or “1.5m”): the total build cost is calculated automatically. Prices are saved in your browser.',
+      'Effacer tous les prix saisis': 'Clear all entered prices',
+      'Exclure les objets douteux (avec ⚠ warnings)': 'Exclude questionable items (with ⚠ warnings)',
+      'N\'utiliser que mes objets cochés (': 'Only use my checked items (',
+      '⚖️ Poids par statistique': '⚖️ Stat weights',
+      'ℹ️': 'ℹ️',
+      'Important :': 'Important:',
+      'Le score est une': 'The score is a',
+      'somme pondérée': 'weighted sum',
+      'des stats et bonus de sets chiffrés, et': 'of stats and numerical set bonuses, and',
+      'les dégâts réels calculés par le jeu.': 'NOT the actual damage calculated by the game.',
+      '⚔️ Préréglage Épée': '⚔️ Sword preset',
+      '🍎 VoxFruit': '🍎 VoxFruit',
+      'Tout à 0': 'Set all to 0',
+      '🏆 Top 5 des meilleurs ensembles': '🏆 Top 5 Best Builds',
+      'Importez le fichier JSON pour lancer la recherche en faisceau (Beam Search + amélioration locale).': 'Import the JSON file to start the search (Beam Search + local improvement).',
+      'Tous les emplacements': 'All slots',
+      'Chapeau': 'Hat',
+      'Cape': 'Cape',
+      'Amulette': 'Amulet',
+      'Anneau': 'Ring',
+      'Ceinture': 'Belt',
+      'Bottes': 'Boots',
+      'Afficher uniquement mes objets': 'Show only my items',
+      '☑️ Tout cocher (filtrés)': '☑️ Select all (filtered)',
+      '⬜ Tout décocher': '⬜ Deselect all',
+      'Possédé': 'Owned',
+      'Objet': 'Item',
+      'Emplacement': 'Slot',
+      'Niv.': 'Lvl.',
+      'Set (Canonique)': 'Set (Canonical)',
+      'Prix du marché': 'Market price',
+      'Statistiques (au roll actuel)': 'Stats (current roll)',
+      '🏷️ Table d\'alias des noms de sets (modifiable)': '🏷️ Set name alias table (editable)',
+      '↺ Réinitialiser les alias automatiques': '↺ Reset automatic aliases',
+      'Les noms bruts du JSON (anglais, français ou bruit OCR comme': 'Raw names from the JSON (English, French or OCR noise such as',
+      'sont regroupés sous une clé canonique (par défaut le dernier ou l\'avant-dernier mot commençant par une majuscule). Vous pouvez modifier librement le regroupement ci-dessous.': 'are grouped under a canonical key (by default, the last or second-to-last capitalized word). You can freely edit the grouping below.',
+      '+ Ajouter / Mettre à jour': '+ Add / Update',
+      'Nom brut dans le JSON': 'Raw name in JSON',
+      'Clé de set canonique': 'Canonical set key',
+      'Pièces associées': 'Linked items',
+      'Action': 'Action',
+      '📦 Aperçu des sets regroupés et leurs bonus': '📦 Grouped sets and their bonuses',
+      '🔍 Contrôle automatique de cohérence (min = 80 % du max ±1 %) & Warnings': '🔍 Automatic consistency check (min = 80% of max ±1%) & warnings',
+      'Modifiez directement les valeurs': 'Edit values directly',
+      'l\'emplacement ou le nom du set. Les changements sont conservés en mémoire et appliqués immédiatement à l\'optimiseur.': 'the slot or set name. Changes are kept in memory and immediately applied to the optimizer.',
+      'Inclure les objets avec': 'Include items with',
+      '(même si min/max = 80 %)': '(even if min/max = 80%)',
+      '💾 Exporter le JSON corrigé': '💾 Export corrected JSON',
+      '📊 Décomposition détaillée du score': '📊 Detailed score breakdown',
+      '✕ Fermer': '✕ Close',
+      'Aucun build valide trouvé avec ces contraintes.': 'No valid build found with these constraints.',
+      'Essayez d\'élargir le filtre de niveau ou de décocher « N\'utiliser que mes objets ».': 'Try widening the level filter or unchecking “Only use my items”.',
+      'Aucun bonus de set actif (moins de 3 pièces identiques).': 'No active set bonus (fewer than 3 matching pieces).',
+      'Aucune anomalie détectée selon les critères sélectionnés.': 'No issues detected with the selected criteria.',
+      'Prix inconnu': 'Price unknown',
+      'sans prix saisi': 'without a price entered',
+      'toutes les pièces chiffrées': 'all items priced',
+      'objets éligibles après filtres': 'eligible items after filters',
+      'Qualité du tirage': 'Roll quality',
+      'build(s) optimal(aux) trouvé(s).': 'optimal build(s) found.',
+      'objet(s) chargés depuis': 'item(s) loaded from',
+      'Format invalide : le JSON doit être un tableau d\'objets.': 'Invalid format: JSON must be an array of objects.',
+      'Chargement automatique impossible': 'Automatic loading failed',
+      'Importez accessoires_v4.json avec le bouton.': 'Import accessoires_v4.json using the button.',
+      'Aucune stat': 'No stats',
+      'Set:': 'Set:',
+      'Niv.': 'Lvl.',
+      'Supprimer': 'Delete',
+      'Inconnu': 'Unknown',
+      'Prix vu au marché pour cet objet': 'Market price for this item',
+      'Ajouter': 'Add',
+      'Annuler': 'Cancel',
+      'Fermer': 'Close',
+      'Aucun objet': 'No items'
+    };
+
+    function translateUiText(value) {
+      if (itemNameLanguage !== 'en' || !value) return value;
+      let result = value;
+      for (const [fr, en] of Object.entries(UI_EN).sort((a, b) => b[0].length - a[0].length)) {
+        result = result.split(fr).join(en);
+      }
+      return result;
+    }
+
+    function translateUiNode(node) {
+      if (itemNameLanguage !== 'en' || !node) return;
+      if (node.nodeType === Node.TEXT_NODE) {
+        const translated = translateUiText(node.nodeValue);
+        if (translated !== node.nodeValue) node.nodeValue = translated;
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches('script, style, #embedded-data')) return;
+        for (const attr of ['placeholder', 'title', 'aria-label']) {
+          if (node.hasAttribute(attr)) node.setAttribute(attr, translateUiText(node.getAttribute(attr)));
+        }
+        node.childNodes.forEach(translateUiNode);
+      }
+    }
+
+    function applyUiLanguage() {
+      document.documentElement.lang = itemNameLanguage;
+      if (itemNameLanguage === 'fr') {
+        // Reload the page to restore original French text without touching user data.
+        location.reload();
+        return;
+      }
+      translateUiNode(document.body);
+    }
+
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -2631,8 +2772,19 @@
       languageSelect.addEventListener('change', () => {
         itemNameLanguage = languageSelect.value === 'en' ? 'en' : 'fr';
         try { localStorage.setItem('voxItemNameLanguage', itemNameLanguage); } catch (e) { /* stockage indisponible */ }
-        if (state.rawItems.length > 0) refreshAllViews();
+        applyUiLanguage();
       });
+
+      if (itemNameLanguage === 'en') {
+        const observer = new MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            mutation.addedNodes.forEach(translateUiNode);
+            if (mutation.type === 'characterData') translateUiNode(mutation.target);
+          }
+        });
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        applyUiLanguage();
+      }
 
       autoLoadData();
 
