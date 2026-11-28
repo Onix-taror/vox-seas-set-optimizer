@@ -2384,8 +2384,8 @@
       if (!build) return;
       const lines = ['Vox Seas — Build #' + (index + 1), 'Score pondéré : ' + fmtNum(build.score, 2) + ' pts', 'Coût estimé : ' + fmtPrice(build.totalPrice), '', ...BUILD_SLOTS.map((slot, i) => slot.label + ' : ' + (build.items[i] ? displayItemName(build.items[i]) + ' (Niv. ' + (build.items[i].level ?? '?') + ')' : 'Aucun')), '', 'Statistiques :', ...Object.entries(build.totalStats).map(([name, value]) => name + ' : +' + fmtNum(value))];
       try {
-        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(lines.join('\\n'));
-        else { const field=document.createElement('textarea'); field.value=lines.join('\\n'); field.style.position='fixed'; field.style.opacity='0'; document.body.appendChild(field); field.select(); const ok=document.execCommand('copy'); field.remove(); if(!ok) throw new Error('copy failed'); }
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(lines.join('\n'));
+        else { const field=document.createElement('textarea'); field.value=lines.join('\n'); field.style.position='fixed'; field.style.opacity='0'; document.body.appendChild(field); field.select(); const ok=document.execCommand('copy'); field.remove(); if(!ok) throw new Error('copy failed'); }
         showToast('Build copié dans le presse-papiers');
       } catch (e) { showToast('Impossible de copier automatiquement ce build'); }
     }
