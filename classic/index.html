@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vox Seas Classic | Accessory Optimizer</title>
   <meta name="description" content="Optimiseur communautaire de builds et accessoires pour Roblox Vox Seas. Comparez les équipements, statistiques et bonus de sets." />
-  <meta name="theme-color" content="#141312" />
+  <meta name="theme-color" content="#0b1120" />
   <style>
     /* ==========================================================================
        VARIABLES & THÈME SOMBRE (Palette Ardoise / Or / Cyan)
@@ -71,22 +71,11 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 1rem;
-      position: relative;
-      min-height: 48px;
-    }
-
-    .header-actions {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
     }
 
     .brand {
-      justify-content: center;
-      text-align: center;
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -111,6 +100,10 @@
       color: var(--text-main);
     }
 
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
 
     .header-actions {
       display: flex;
@@ -850,148 +843,33 @@
     .calc-help { font-size: 0.78rem; color: var(--text-muted); margin: 0.3rem 0 0.55rem; line-height: 1.4; }
     .calc-missing { display: block; font-size: 0.72rem; color: var(--text-dim); }
   
-    /* Classic edition: interface volontairement sobre et compacte */
-    :root {
-      --bg-app: #101214;
-      --bg-panel: #181b1e;
-      --bg-card: #202428;
-      --bg-card-hover: #292e33;
-      --bg-input: #111416;
-      --border: #30363b;
-      --border-light: #41494f;
-      --text-main: #e5e7e9;
-      --text-muted: #a1a8ad;
-      --text-dim: #737c83;
-      --accent-gold: #b7c5ad;
-      --accent-gold-hover: #c9d4c1;
-      --accent-gold-soft: rgba(183,197,173,.10);
-      --accent-cyan: #9eb9bd;
-      --accent-cyan-soft: rgba(158,185,189,.10);
-      --accent-green: #8eb39a;
-      --accent-green-soft: rgba(142,179,154,.10);
-      --accent-purple: #b3a5bd;
-      --accent-purple-soft: rgba(179,165,189,.10);
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --radius-lg: 7px;
-      --shadow: none;
-    }
-    body { background:var(--bg-app); font-family:Arial, Helvetica, sans-serif; line-height:1.45; }
-    .panel, .build-card, .table-wrap { min-width:0; }
-    .table-wrap { overscroll-behavior-x:contain; }
-    button, input, select { max-width:100%; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }
-    header { background:var(--bg-panel); background-image:none; padding:.75rem 1.25rem; }
-    .brand-icon { background:#30383a; box-shadow:none; border:1px solid var(--border-light); border-radius:5px; }
-    .brand h1 { font-size:1.18rem; letter-spacing:0; font-weight:700; }
-    .brand { max-width:calc(100% - 58px); }
-    .header-actions { z-index:2; }
-    .tabs-inner { scrollbar-width:thin; }
-    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid var(--accent-cyan); outline-offset:2px; }
-    .compare-toolbar { display:flex; align-items:center; justify-content:flex-end; gap:.75rem; padding:.65rem .85rem; margin:-.2rem 0 1rem; border:1px solid var(--border); border-radius:6px; background:var(--bg-panel); color:var(--text-muted); font-size:.84rem; }
+    /* Ajustements propres à Classic : titre centré et outils de comparaison */
+    .header-inner { justify-content:center; position:relative; min-height:48px; }
+    .brand { justify-content:center; text-align:center; }
+    .header-actions { position:absolute; right:0; top:50%; transform:translateY(-50%); z-index:2; }
+    .compare-toolbar { display:flex; align-items:center; justify-content:flex-end; gap:.75rem; padding:.65rem .85rem; margin:-.2rem 0 1rem; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--bg-panel); color:var(--text-muted); font-size:.84rem; }
     .btn.is-selected { border-color:var(--accent-green); color:var(--accent-green); background:var(--accent-green-soft); }
     .build-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem; }
     .compare-table td:first-child { color:var(--text-muted); font-weight:600; }
     .compare-table td, .compare-table th { vertical-align:top; }
     .compare-table .better { color:var(--accent-green); font-weight:700; }
     .build-card { scroll-margin-top:100px; }
-    @media (max-width:700px) { .header-inner { min-height:46px; align-items:center; } .brand { width:100%; justify-content:center; gap:.45rem; } .brand h1 { font-size:1rem; padding:0 2.8rem; } .brand-icon { width:32px; height:32px; font-size:1.05rem; flex:0 0 auto; } .header-actions { right:0; } .header-actions .btn { min-width:38px; } .compare-toolbar { align-items:stretch; flex-direction:column; } .compare-toolbar .btn { width:100%; } .build-actions { width:100%; } }
-    .tabs-bar { background:#15181a; }
-    .tab-btn { font-size:.86rem; padding:.72rem .9rem; }
-    .tab-btn.active { color:#c6d1bf; border-bottom-color:#9eaf96; }
-    .btn-primary { background:#aebda4; border-color:#aebda4; color:#151a16; }
-    .btn-primary:hover:not(:disabled) { background:#c0cdb7; border-color:#c0cdb7; }
-    .panel, .dropzone, .alert-panel, .build-card, .catalog-card {
-      box-shadow:none !important; border-radius:6px !important;
-    }
-    .panel { padding:1rem; }
-    .panel-title { font-size:.96rem; font-weight:650; }
-    .dropzone { padding:2rem 1.25rem; border-width:1px; }
-    .dropzone.dragover { transform:none; }
-    button, input, select { font-family:inherit; }
-    button { transition:background-color .12s ease, border-color .12s ease; }
-    .build-card { border:1px solid var(--border); }
-    footer { border-top:1px solid var(--border); }
     @media (max-width:700px) {
+      .header-inner { min-height:46px; align-items:center; }
+      .brand { width:100%; justify-content:center; gap:.45rem; }
+      .brand h1 { font-size:1rem; padding:0 2.8rem; }
+      .brand-icon { width:32px; height:32px; font-size:1.05rem; flex:0 0 auto; }
+      .header-actions { right:0; }
+      .compare-toolbar { align-items:stretch; flex-direction:column; }
+      .compare-toolbar .btn { width:100%; }
+      .build-actions { width:100%; }
       header { position:static; }
-      .header-inner { align-items:flex-start; }
       main { padding:1rem .75rem; }
       .tabs-bar { padding:0 .5rem; }
       .tabs-inner { gap:.15rem; }
       .tab-btn { padding:.65rem .7rem; }
     }
 
-  
-    /* Identité visuelle Classic — charbon, orange doux et contraste maîtrisé */
-    :root {
-      --bg-app:#141312;
-      --bg-panel:#1d1b19;
-      --bg-card:#282522;
-      --bg-card-hover:#332e29;
-      --bg-input:#191715;
-      --border:#403a33;
-      --border-light:#5a5045;
-      --text-main:#f2eee8;
-      --text-muted:#bcb2a6;
-      --text-dim:#918578;
-      --accent-gold:#d88943;
-      --accent-gold-hover:#e69a56;
-      --accent-gold-soft:rgba(216,137,67,.14);
-      --accent-cyan:#d6a36f;
-      --accent-cyan-soft:rgba(214,163,111,.12);
-      --accent-green:#91b58c;
-      --accent-green-soft:rgba(145,181,140,.12);
-      --accent-red:#d87968;
-      --accent-red-soft:rgba(216,121,104,.12);
-      --accent-purple:#d49a69;
-      --accent-purple-soft:rgba(212,154,105,.12);
-      --radius-sm:5px;
-      --radius-md:8px;
-      --radius-lg:10px;
-      --shadow:0 8px 22px rgba(0,0,0,.2);
-    }
-    body { background:#141312; color:var(--text-main); }
-    header { background:#1b1917; border-bottom:1px solid #40382f; }
-    .brand-icon { background:#30241a; border:1px solid #69472d; color:#efb47d; box-shadow:none; }
-    .brand h1 { color:#f7f1e9; letter-spacing:-.025em; }
-    #header-subtitle { color:#b9aa99 !important; }
-    .tabs-bar { background:#1a1816; border-bottom:1px solid #40382f; }
-    .tab-btn { color:#b9afa3; }
-    .tab-btn:hover { color:#fff4e8; background:rgba(216,137,67,.06); }
-    .tab-btn.active { color:#efad70; border-bottom-color:#d88943; }
-    .panel, .build-card, .catalog-card, .alert-panel { background:#1d1b19; border-color:#403a33; box-shadow:var(--shadow) !important; }
-    .panel-title { color:#f2ece4; }
-    .btn-primary { background:#bd773b; border-color:#bd773b; color:#fffaf4; }
-    .btn-primary:hover:not(:disabled) { background:#d18a4d; border-color:#d18a4d; }
-    .btn { border-radius:5px; }
-    input, select { background:#191715; border-color:#494036; color:#f2eee8; }
-    input:hover, select:hover { border-color:#806044; }
-    input:focus, select:focus { border-color:#d88943; box-shadow:0 0 0 2px rgba(216,137,67,.13); }
-    .build-card { overflow:hidden; }
-    .build-card-header { background:#27221d; border-bottom-color:#494036; }
-    .build-card.rank-1 { border-color:#d88943; }
-    .build-card.rank-1 .build-card-header { background:#30241b; }
-    .slot-box { background:#25211d; border-color:#494036; }
-    .slot-box:hover { background:#302820; border-color:#806044; }
-    .total-stat-item { background:#191715; border-color:#403a33; }
-    .total-stat-item.weighted { border-color:rgba(216,137,67,.42); background:rgba(216,137,67,.07); }
-    .stat-pill.highlight { color:#f0b47d; background:rgba(216,137,67,.12); border-color:rgba(216,137,67,.23); }
-    .tag-set { background:rgba(214,163,111,.11); color:#e7bb91; border-color:rgba(214,163,111,.22); }
-    .tag-owned { background:rgba(145,181,140,.11); color:#acd0a5; border-color:rgba(145,181,140,.22); }
-    .badge-count { background:#302820; border-color:#514437; color:#eee1d2; }
-    .compare-toolbar { background:#211e1a; border-color:#514437; }
-    .btn.is-selected { color:#f0b47d; border-color:#bd773b; background:rgba(216,137,67,.12); }
-    .table-wrap { border-color:#403a33; }
-    th { background:#2b251f; color:#eee2d5; }
-    td { border-color:#39332c; }
-    tr:hover td { background:rgba(216,137,67,.035); }
-    footer { color:#a99d90; border-color:#403a33; }
-    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline-color:#e6a56c; }
-    @media (max-width:700px) {
-      .brand h1 { font-size:.98rem; }
-      .panel, .build-card, .catalog-card { box-shadow:none !important; }
-      .tab-btn.active { background:rgba(216,137,67,.07); }
-    }
   </style>
 </head>
 <body>
