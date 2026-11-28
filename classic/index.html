@@ -1335,7 +1335,7 @@
     if (Number.isFinite(Number(savedUserSettings.rollQuality))) state.rollQuality = Math.min(100, Math.max(80, Number(savedUserSettings.rollQuality)));
     state.excludeWarnings = !!savedUserSettings.excludeWarnings;
     state.onlyOwned = !!savedUserSettings.onlyOwned;
-    function itemStorageKey(item) { return JSON.stringify([item?.name || '', item?.name_en || '', item?.level ?? '', item?.slot || '', item?.source || '', item?.stats || {}]); }
+    function itemStorageKey(item) { return JSON.stringify([item?._uid ?? '', item?.name || '', item?.name_en || '', item?.level ?? '', item?.slot || '', item?.source || '', item?.stats || {}]); }
     function saveUserSettings() {
       try { localStorage.setItem(USER_SETTINGS_KEY, JSON.stringify({ weights:state.weights, levelFilter:state.levelFilter, rollQuality:state.rollQuality, excludeWarnings:state.excludeWarnings, onlyOwned:state.onlyOwned, ownedKeys:state.rawItems.filter(item => state.ownedIds.has(item._uid)).map(itemStorageKey), setAliases:state.setAliases })); }
       catch (e) { /* stockage local indisponible ou quota atteint */ }
