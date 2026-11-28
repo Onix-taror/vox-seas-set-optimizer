@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vox Seas Classic | Accessory Optimizer</title>
   <meta name="description" content="Optimiseur communautaire de builds et accessoires pour Roblox Vox Seas. Comparez les équipements, statistiques et bonus de sets." />
-  <meta name="theme-color" content="#191b29" />
+  <meta name="theme-color" content="#141312" />
   <style>
     /* ==========================================================================
        VARIABLES & THÈME SOMBRE (Palette Ardoise / Or / Cyan)
@@ -922,73 +922,75 @@
     }
 
   
-    /* Identité visuelle Classic — contraste renforcé, accents Onix */
+    /* Identité visuelle Classic — charbon, orange doux et contraste maîtrisé */
     :root {
-      --bg-app:#10111a;
-      --bg-panel:#191b29;
-      --bg-card:#222538;
-      --bg-card-hover:#2a2e45;
-      --bg-input:#141624;
-      --border:#34384f;
-      --border-light:#4b506b;
-      --text-main:#f4f3fa;
-      --text-muted:#b1b2c7;
-      --text-dim:#8588a2;
-      --accent-gold:#a78bfa;
-      --accent-gold-hover:#b9a4ff;
-      --accent-gold-soft:rgba(167,139,250,.15);
-      --accent-cyan:#67d7e8;
-      --accent-cyan-soft:rgba(103,215,232,.13);
-      --accent-green:#78d6a5;
-      --accent-green-soft:rgba(120,214,165,.13);
-      --accent-purple:#c4a7ff;
-      --accent-purple-soft:rgba(196,167,255,.15);
+      --bg-app:#141312;
+      --bg-panel:#1d1b19;
+      --bg-card:#282522;
+      --bg-card-hover:#332e29;
+      --bg-input:#191715;
+      --border:#403a33;
+      --border-light:#5a5045;
+      --text-main:#f2eee8;
+      --text-muted:#bcb2a6;
+      --text-dim:#918578;
+      --accent-gold:#d88943;
+      --accent-gold-hover:#e69a56;
+      --accent-gold-soft:rgba(216,137,67,.14);
+      --accent-cyan:#d6a36f;
+      --accent-cyan-soft:rgba(214,163,111,.12);
+      --accent-green:#91b58c;
+      --accent-green-soft:rgba(145,181,140,.12);
+      --accent-red:#d87968;
+      --accent-red-soft:rgba(216,121,104,.12);
+      --accent-purple:#d49a69;
+      --accent-purple-soft:rgba(212,154,105,.12);
       --radius-sm:5px;
       --radius-md:8px;
       --radius-lg:10px;
-      --shadow:0 8px 22px rgba(0,0,0,.18);
+      --shadow:0 8px 22px rgba(0,0,0,.2);
     }
-    body { background:#10111a; color:var(--text-main); }
-    header { background:#191b29; border-bottom:1px solid #38334f; }
-    .brand-icon { background:#29223f; border:1px solid #514276; color:#d5c4ff; box-shadow:none; }
-    .brand h1 { color:#faf8ff; letter-spacing:-.025em; }
-    #header-subtitle { color:#aaa6c1 !important; }
-    .tabs-bar { background:#171927; border-bottom:1px solid #343149; }
-    .tab-btn { color:#aeb0c4; }
-    .tab-btn:hover { color:#f5f2ff; background:rgba(167,139,250,.06); }
-    .tab-btn.active { color:#c6b3ff; border-bottom-color:#a78bfa; }
-    .panel, .build-card, .catalog-card, .alert-panel { background:#191b29; border-color:#34364d; box-shadow:var(--shadow) !important; }
-    .panel-title { color:#f4f1ff; }
-    .btn-primary { background:#8d70df; border-color:#8d70df; color:#fff; }
-    .btn-primary:hover:not(:disabled) { background:#a087ef; border-color:#a087ef; }
+    body { background:#141312; color:var(--text-main); }
+    header { background:#1b1917; border-bottom:1px solid #40382f; }
+    .brand-icon { background:#30241a; border:1px solid #69472d; color:#efb47d; box-shadow:none; }
+    .brand h1 { color:#f7f1e9; letter-spacing:-.025em; }
+    #header-subtitle { color:#b9aa99 !important; }
+    .tabs-bar { background:#1a1816; border-bottom:1px solid #40382f; }
+    .tab-btn { color:#b9afa3; }
+    .tab-btn:hover { color:#fff4e8; background:rgba(216,137,67,.06); }
+    .tab-btn.active { color:#efad70; border-bottom-color:#d88943; }
+    .panel, .build-card, .catalog-card, .alert-panel { background:#1d1b19; border-color:#403a33; box-shadow:var(--shadow) !important; }
+    .panel-title { color:#f2ece4; }
+    .btn-primary { background:#bd773b; border-color:#bd773b; color:#fffaf4; }
+    .btn-primary:hover:not(:disabled) { background:#d18a4d; border-color:#d18a4d; }
     .btn { border-radius:5px; }
-    input, select { background:#141624; border-color:#3a3d55; color:#f4f3fa; }
-    input:hover, select:hover { border-color:#656083; }
-    input:focus, select:focus { border-color:#a78bfa; box-shadow:0 0 0 2px rgba(167,139,250,.13); }
+    input, select { background:#191715; border-color:#494036; color:#f2eee8; }
+    input:hover, select:hover { border-color:#806044; }
+    input:focus, select:focus { border-color:#d88943; box-shadow:0 0 0 2px rgba(216,137,67,.13); }
     .build-card { overflow:hidden; }
-    .build-card-header { background:#202237; border-bottom-color:#3b3b58; }
-    .build-card.rank-1 { border-color:#9b7be9; }
-    .build-card.rank-1 .build-card-header { background:#29233e; }
-    .slot-box { background:#202337; border-color:#373b55; }
-    .slot-box:hover { background:#282c43; border-color:#555078; }
-    .total-stat-item { background:#151827; border-color:#34384f; }
-    .total-stat-item.weighted { border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.08); }
-    .stat-pill.highlight { color:#c7b5ff; background:rgba(167,139,250,.13); border-color:rgba(167,139,250,.25); }
-    .tag-set { background:rgba(103,215,232,.12); color:#8ce4ef; border-color:rgba(103,215,232,.25); }
-    .tag-owned { background:rgba(120,214,165,.12); color:#8ce2b3; border-color:rgba(120,214,165,.25); }
-    .badge-count { background:#282b40; border-color:#41445f; color:#e4e0f5; }
-    .compare-toolbar { background:#1b1d2c; border-color:#3b3655; }
-    .btn.is-selected { color:#d4c4ff; border-color:#9878e8; background:rgba(167,139,250,.13); }
-    .table-wrap { border-color:#363951; }
-    th { background:#24263a; color:#e5e0f7; }
-    td { border-color:#30334a; }
-    tr:hover td { background:rgba(167,139,250,.035); }
-    footer { color:#9698ae; border-color:#34364d; }
-    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline-color:#b9a4ff; }
+    .build-card-header { background:#27221d; border-bottom-color:#494036; }
+    .build-card.rank-1 { border-color:#d88943; }
+    .build-card.rank-1 .build-card-header { background:#30241b; }
+    .slot-box { background:#25211d; border-color:#494036; }
+    .slot-box:hover { background:#302820; border-color:#806044; }
+    .total-stat-item { background:#191715; border-color:#403a33; }
+    .total-stat-item.weighted { border-color:rgba(216,137,67,.42); background:rgba(216,137,67,.07); }
+    .stat-pill.highlight { color:#f0b47d; background:rgba(216,137,67,.12); border-color:rgba(216,137,67,.23); }
+    .tag-set { background:rgba(214,163,111,.11); color:#e7bb91; border-color:rgba(214,163,111,.22); }
+    .tag-owned { background:rgba(145,181,140,.11); color:#acd0a5; border-color:rgba(145,181,140,.22); }
+    .badge-count { background:#302820; border-color:#514437; color:#eee1d2; }
+    .compare-toolbar { background:#211e1a; border-color:#514437; }
+    .btn.is-selected { color:#f0b47d; border-color:#bd773b; background:rgba(216,137,67,.12); }
+    .table-wrap { border-color:#403a33; }
+    th { background:#2b251f; color:#eee2d5; }
+    td { border-color:#39332c; }
+    tr:hover td { background:rgba(216,137,67,.035); }
+    footer { color:#a99d90; border-color:#403a33; }
+    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline-color:#e6a56c; }
     @media (max-width:700px) {
       .brand h1 { font-size:.98rem; }
       .panel, .build-card, .catalog-card { box-shadow:none !important; }
-      .tab-btn.active { background:rgba(167,139,250,.07); }
+      .tab-btn.active { background:rgba(216,137,67,.07); }
     }
   </style>
 </head>
