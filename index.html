@@ -2769,22 +2769,23 @@
 
       const languageSelect = document.getElementById('language-select');
       languageSelect.value = itemNameLanguage;
+      const observer = new MutationObserver((mutations) => {
+        if (itemNameLanguage !== 'en') return;
+        for (const mutation of mutations) {
+          mutation.addedNodes.forEach(translateUiNode);
+          if (mutation.type === 'characterData') translateUiNode(mutation.target);
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+
       languageSelect.addEventListener('change', () => {
         itemNameLanguage = languageSelect.value === 'en' ? 'en' : 'fr';
         try { localStorage.setItem('voxItemNameLanguage', itemNameLanguage); } catch (e) { /* stockage indisponible */ }
         applyUiLanguage();
+        if (itemNameLanguage === 'en' && state.rawItems.length > 0) refreshAllViews();
       });
 
-      if (itemNameLanguage === 'en') {
-        const observer = new MutationObserver((mutations) => {
-          for (const mutation of mutations) {
-            mutation.addedNodes.forEach(translateUiNode);
-            if (mutation.type === 'characterData') translateUiNode(mutation.target);
-          }
-        });
-        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
-        applyUiLanguage();
-      }
+      if (itemNameLanguage === 'en') applyUiLanguage();
 
       autoLoadData();
 
