@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vox Seas Classic | Accessory Optimizer</title>
   <meta name="description" content="Optimiseur communautaire de builds et accessoires pour Roblox Vox Seas. Comparez les équipements, statistiques et bonus de sets." />
-  <meta name="theme-color" content="#181b1e" />
+  <meta name="theme-color" content="#191b29" />
   <style>
     /* ==========================================================================
        VARIABLES & THÈME SOMBRE (Palette Ardoise / Or / Cyan)
@@ -921,6 +921,75 @@
       .tab-btn { padding:.65rem .7rem; }
     }
 
+  
+    /* Identité visuelle Classic — contraste renforcé, accents Onix */
+    :root {
+      --bg-app:#10111a;
+      --bg-panel:#191b29;
+      --bg-card:#222538;
+      --bg-card-hover:#2a2e45;
+      --bg-input:#141624;
+      --border:#34384f;
+      --border-light:#4b506b;
+      --text-main:#f4f3fa;
+      --text-muted:#b1b2c7;
+      --text-dim:#8588a2;
+      --accent-gold:#a78bfa;
+      --accent-gold-hover:#b9a4ff;
+      --accent-gold-soft:rgba(167,139,250,.15);
+      --accent-cyan:#67d7e8;
+      --accent-cyan-soft:rgba(103,215,232,.13);
+      --accent-green:#78d6a5;
+      --accent-green-soft:rgba(120,214,165,.13);
+      --accent-purple:#c4a7ff;
+      --accent-purple-soft:rgba(196,167,255,.15);
+      --radius-sm:5px;
+      --radius-md:8px;
+      --radius-lg:10px;
+      --shadow:0 8px 22px rgba(0,0,0,.18);
+    }
+    body { background:#10111a; color:var(--text-main); }
+    header { background:#191b29; border-bottom:1px solid #38334f; }
+    .brand-icon { background:#29223f; border:1px solid #514276; color:#d5c4ff; box-shadow:none; }
+    .brand h1 { color:#faf8ff; letter-spacing:-.025em; }
+    #header-subtitle { color:#aaa6c1 !important; }
+    .tabs-bar { background:#171927; border-bottom:1px solid #343149; }
+    .tab-btn { color:#aeb0c4; }
+    .tab-btn:hover { color:#f5f2ff; background:rgba(167,139,250,.06); }
+    .tab-btn.active { color:#c6b3ff; border-bottom-color:#a78bfa; }
+    .panel, .build-card, .catalog-card, .alert-panel { background:#191b29; border-color:#34364d; box-shadow:var(--shadow) !important; }
+    .panel-title { color:#f4f1ff; }
+    .btn-primary { background:#8d70df; border-color:#8d70df; color:#fff; }
+    .btn-primary:hover:not(:disabled) { background:#a087ef; border-color:#a087ef; }
+    .btn { border-radius:5px; }
+    input, select { background:#141624; border-color:#3a3d55; color:#f4f3fa; }
+    input:hover, select:hover { border-color:#656083; }
+    input:focus, select:focus { border-color:#a78bfa; box-shadow:0 0 0 2px rgba(167,139,250,.13); }
+    .build-card { overflow:hidden; }
+    .build-card-header { background:#202237; border-bottom-color:#3b3b58; }
+    .build-card.rank-1 { border-color:#9b7be9; }
+    .build-card.rank-1 .build-card-header { background:#29233e; }
+    .slot-box { background:#202337; border-color:#373b55; }
+    .slot-box:hover { background:#282c43; border-color:#555078; }
+    .total-stat-item { background:#151827; border-color:#34384f; }
+    .total-stat-item.weighted { border-color:rgba(167,139,250,.45); background:rgba(167,139,250,.08); }
+    .stat-pill.highlight { color:#c7b5ff; background:rgba(167,139,250,.13); border-color:rgba(167,139,250,.25); }
+    .tag-set { background:rgba(103,215,232,.12); color:#8ce4ef; border-color:rgba(103,215,232,.25); }
+    .tag-owned { background:rgba(120,214,165,.12); color:#8ce2b3; border-color:rgba(120,214,165,.25); }
+    .badge-count { background:#282b40; border-color:#41445f; color:#e4e0f5; }
+    .compare-toolbar { background:#1b1d2c; border-color:#3b3655; }
+    .btn.is-selected { color:#d4c4ff; border-color:#9878e8; background:rgba(167,139,250,.13); }
+    .table-wrap { border-color:#363951; }
+    th { background:#24263a; color:#e5e0f7; }
+    td { border-color:#30334a; }
+    tr:hover td { background:rgba(167,139,250,.035); }
+    footer { color:#9698ae; border-color:#34364d; }
+    .tab-btn:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline-color:#b9a4ff; }
+    @media (max-width:700px) {
+      .brand h1 { font-size:.98rem; }
+      .panel, .build-card, .catalog-card { box-shadow:none !important; }
+      .tab-btn.active { background:rgba(167,139,250,.07); }
+    }
   </style>
 </head>
 <body>
