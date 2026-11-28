@@ -858,6 +858,11 @@
       </div>
 
       <div class="header-actions">
+        <label for="language-select" style="font-size:0.82rem; color:var(--text-muted);">Langue</label>
+        <select id="language-select" aria-label="Langue d'affichage" style="font-weight:600;">
+          <option value="fr">🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+        </select>
         <input type="file" id="file-input" accept=".json,application/json" class="hidden" />
         <button type="button" class="btn btn-primary" id="btn-load-file">📂 Charger le fichier</button>
         <button type="button" class="btn" id="btn-export-json" disabled>💾 Exporter le JSON corrigé</button>
@@ -1406,8 +1411,15 @@
       return Math.round(p).toLocaleString('fr-FR') + ' $';
     }
 
+    // Langue d'affichage des noms d'accessoires (FR par défaut).
+    let itemNameLanguage = (() => {
+      try { return localStorage.getItem('voxItemNameLanguage') === 'en' ? 'en' : 'fr'; }
+      catch (e) { return 'fr'; }
+    })();
+
     function displayItemName(item) {
-      return item?.name_en || item?.name || '';
+      if (!item) return '';
+      return itemNameLanguage === 'en' ? (item.name_en || item.name || '') : (item.name || item.name_en || '');
     }
 
     function escapeHtml(str) {
@@ -2613,6 +2625,15 @@
     // Attachement des écouteurs au chargement du DOM
     document.addEventListener('DOMContentLoaded', () => {
       renderWeightControls();
+
+      const languageSelect = document.getElementById('language-select');
+      languageSelect.value = itemNameLanguage;
+      languageSelect.addEventListener('change', () => {
+        itemNameLanguage = languageSelect.value === 'en' ? 'en' : 'fr';
+        try { localStorage.setItem('voxItemNameLanguage', itemNameLanguage); } catch (e) { /* stockage indisponible */ }
+        if (state.rawItems.length > 0) refreshAllViews();
+      });
+
       autoLoadData();
 
       // 1. Chargement de fichier (boutons + drag & drop)
