@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onix-taror.github.io/vox-seas-set-optimizer/sitemap.xml
