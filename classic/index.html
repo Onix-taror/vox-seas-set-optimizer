@@ -917,6 +917,9 @@
       <button type="button" class="tab-btn" data-tab="quality">
         🔍 Données à vérifier <span class="badge-count warn" id="badge-quality">0</span>
       </button>
+      <button type="button" class="tab-btn" data-tab="guides">📘 Guides</button>
+      <button type="button" class="tab-btn" data-tab="tips">💡 Astuces</button>
+      <button type="button" class="tab-btn" data-tab="help">❔ Aide</button>
     </div>
   </nav>
 
@@ -1151,6 +1154,78 @@
         </div>
 
         <div id="quality-list"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 5 : GUIDES
+         ====================================================================== -->
+    <section id="tab-guides" class="tab-content hidden">
+      <div class="panel">
+        <h2 style="font-size:1.35rem;margin-bottom:.4rem;">📘 Guides Vox Seas</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.2rem;">Des tutoriels pour comprendre les accessoires, les sets et la création de builds.</p>
+        <div class="sets-cards-grid">
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Bien commencer avec l’optimiseur</h3>
+            <p style="color:var(--text-muted);">Choisis ton style de jeu, règle les poids des statistiques, puis compare les builds proposés. Le score sert à classer les équipements selon tes priorités : ce n’est pas une mesure directe des dégâts en jeu.</p>
+          </article>
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Comprendre les bonus de set</h3>
+            <p style="color:var(--text-muted);">Un set peut offrir des bonus lorsque plusieurs pièces compatibles sont équipées. Vérifie les pièces requises et compare le bonus avec les statistiques individuelles.</p>
+          </article>
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Construire un build adapté</h3>
+            <p style="color:var(--text-muted);">Un build efficace dépend de ton objectif : épée, fruit, pistolet, mobilité ou survie. Utilise les préréglages comme point de départ, puis ajuste les poids.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 6 : ASTUCES
+         ====================================================================== -->
+    <section id="tab-tips" class="tab-content hidden">
+      <div class="panel">
+        <h2 style="font-size:1.35rem;margin-bottom:.4rem;">💡 Astuces</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.2rem;">Quelques conseils rapides pour mieux utiliser l’optimiseur et comparer tes équipements.</p>
+        <div class="sets-cards-grid">
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Teste plusieurs pondérations</h3>
+            <p style="color:var(--text-muted);">Compare les résultats avec différents préréglages. Un accessoire moins bien classé en épée peut devenir intéressant pour un build fruit ou hybride.</p>
+          </article>
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Compare les bonus et les stats</h3>
+            <p style="color:var(--text-muted);">Ne regarde pas uniquement une statistique élevée : les bonus de set et les autres stats peuvent changer le classement.</p>
+          </article>
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Vérifie les données</h3>
+            <p style="color:var(--text-muted);">Les données peuvent évoluer avec les mises à jour du jeu. Si tu repères une valeur douteuse, signale-la dans le Discord communautaire.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 7 : AIDE
+         ====================================================================== -->
+    <section id="tab-help" class="tab-content hidden">
+      <div class="panel">
+        <h2 style="font-size:1.35rem;margin-bottom:.4rem;">❔ Centre d’aide</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.2rem;">Réponses aux questions les plus courantes sur le fonctionnement de l’outil.</p>
+        <div class="sets-cards-grid">
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Pourquoi le meilleur build change-t-il ?</h3>
+            <p style="color:var(--text-muted);">Le classement dépend des poids choisis, du niveau filtré et des objets que tu as sélectionnés comme possédés.</p>
+          </article>
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Le score représente-t-il les dégâts réels ?</h3>
+            <p style="color:var(--text-muted);">Non. C’est un score comparatif calculé à partir des statistiques et bonus pris en compte par l’outil.</p>
+          </article>
+          <article class="panel" style="box-shadow:none;">
+            <h3 style="margin-bottom:.5rem;">Comment signaler une erreur ?</h3>
+            <p style="color:var(--text-muted);">Prépare le nom de l’objet, son niveau et la valeur à corriger, puis partage ces informations dans le Discord communautaire.</p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
